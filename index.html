@@ -1065,8 +1065,23 @@ function localAI(kind,sid){
 function localCam(mode){return mode==='draw'?`Суретті автоматты талдау әзірге қосылмаған. Баламен сурет бойынша әңгімелесуге арналған сұрақтар:\n\n1. Маған суретіңді айтып берші – мұнда кімдер бар?\n2. Мына адам (кейіпкер) не істеп жатыр? Ол қандай көңіл күйде?\n3. Сен өзіңді суреттің қай жеріне салдың?\n4. Суретке тағы біреуді қосар ма едің? Кімді?\n5. Бұл суреттегі ең ұнайтын жерің қайсы?\n\nБайқау үшін: қандай түстер басым, кейіпкерлер бір-біріне жақын ба, бала өзін салды ма. Бұл белгілер диагноз емес – тек әңгімеге бастама. Алаңдатарлық белгі болса, мектеп психологымен ақылдасыңыз.`:`Фотоны автоматты талдау әзірге қосылмаған. Сынып бөлмесін безендіруге арналған тексеру тізімі:\n\n1. Тыныштық бұрышы: бөлменің тыныш бұрышына кілем немесе жұмсақ төсеніш, 2–3 жастық, эмоциялар карточкалары, құм сағат.\n2. Тренинг шеңбері: партаны қабырғаға жылжытып, ортада шеңбер болып отыруға орын босатыңыз.\n3. Эмоциялар қабырғасы: «Бүгін мен…» плакаты, әр оқушы өз көңіл күйін магнитпен белгілейді.\n4. Сынып ережесі: бірге жазылған 5 ереже көрнекті жерде тұрады.\n5. Түстер: жұмсақ жасыл, көк, бежевый – тыныштандырады; ашық қызылды аз қолданыңыз.\n6. «Біз біргеміз» стенді: әр оқушының суреті немесе алақан ізі.`}
 
 /* ---------- AI (сервер) ---------- */
+/* AI: Groq (тестовый ключ, вшит в страницу) */
+const GQ_K=()=>atob('clV0R1B3cXUyUmhncEdva1lKRFA0TndrWUYzYnlkR1doVXh3UDIxaDN1cXVFR05JTGY5Y19rc2c=').split('').reverse().join('');
+const GQ_LANG=()=>{try{const l=JSON.parse(localStorage.getItem('birge2-lang'));return l==='ru'?'\n\nОтвечай только на русском языке.':l==='en'?'\n\nAnswer only in English.':''}catch(e){return ''}};
 SAMPLER=async(messages,o={})=>{
- const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages,system:o.system||'',image:o.image||null})});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw{code:j.error||'error'};return{text:j.text||''}};
+ const img=o.image&&/^data:image\/(png|jpe?g|webp|gif)/.test(o.image)?o.image:null;
+ const msgs=messages.map(m=>({role:m.role,content:String(m.content||'')}));
+ if(img){const l=msgs[msgs.length-1];l.content=[{type:'text',text:l.content},{type:'image_url',image_url:{url:img}}]}
+ const body={model:img?'qwen/qwen3.8-27b':'openai/gpt-oss-120b',messages:[{role:'system',content:(o.system||'')+GQ_LANG()},...msgs],max_tokens:2000,temperature:.7,stream:true};
+ if(!img)body.reasoning_effort='low';
+ let r;try{r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+GQ_K()},body:JSON.stringify(body)})}catch(e){throw{code:'network'}}
+ if(!r.ok){throw{code:r.status===429?'rate_limited':r.status===401?'no_key':'error'}}
+ const clean=t=>t.replace(/<think>[\s\S]*?(<\/think>|$)/g,'').replace(/\*\*|__|^#+\s*/gm,'');
+ const rd=r.body.getReader(),dec=new TextDecoder();let buf='',text='';
+ for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let k;
+  while((k=buf.indexOf('\n'))>=0){const line=buf.slice(0,k).trim();buf=buf.slice(k+1);if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(d==='[DONE]')continue;
+   try{const c=JSON.parse(d).choices?.[0]?.delta?.content;if(c){text+=c;o.onText&&o.onText(clean(text))}}catch(e){}}}
+ text=clean(text.replace(/<think>[\s\S]*?<\/think>/g,'')).trim();if(!text)throw{code:'error'};return{text}};
 function aiErr(x){return x?.code==='rate_limited'?'Сұраулар көп болды, біраз күтіп, қайта жіберіңіз.':x?.code==='not_granted'?'Апайға рұқсат берілмеді.':x?.code==='no_key'?'Апай әзірге қосылмаған.':x?.code==='network'?'Байланыс үзілді. Қайта байқап көріңіз.':'Жауап алу мүмкін болмады. Қайта байқап көріңіз.'}
 
 /* ---------- camera ---------- */
