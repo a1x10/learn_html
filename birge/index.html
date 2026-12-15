@@ -1558,8 +1558,8 @@ function trNode(n){const v=n.nodeValue;if(I18N_L.get(n)===v)return;I18N_O.set(n,
 const I18N_A=['placeholder','title','aria-label'];
 function trEl(el){for(const a of I18N_A){const v=el.getAttribute&&el.getAttribute(a);if(v&&/[Ѐ-ӿ]/.test(v)){const t=trS(v);if(t!==v)el.setAttribute(a,t)}}}
 function trTree(root){if(LI==null)return;if(root.nodeType===3){const p=root.parentNode;if(p&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)&&!(p.closest&&p.closest('[contenteditable]')))trNode(root);return}
-  if(root.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA)$/.test(root.nodeName)||root.isContentEditable)return;trEl(root);
-  const w=document.createTreeWalker(root,5,{acceptNode:x=>x.nodeType===1?(/^(SCRIPT|STYLE|TEXTAREA)$/.test(x.nodeName)||x.isContentEditable?2:1):1});let x;
+  if(root.nodeType!==1||/^(SCRIPT|STYLE)$/.test(root.nodeName)||root.isContentEditable)return;trEl(root);if(root.nodeName==='TEXTAREA')return;
+  const w=document.createTreeWalker(root,5,{acceptNode:x=>x.nodeType===1?(/^(SCRIPT|STYLE)$/.test(x.nodeName)||x.isContentEditable?2:1):(x.parentNode&&x.parentNode.nodeName==='TEXTAREA'?2:1)});let x;
   while(x=w.nextNode()){if(x.nodeType===3)trNode(x);else trEl(x)}}
 window.__kk=el=>{if(!el)return '';let s='';const w=document.createTreeWalker(el,4);let x;while(x=w.nextNode())s+=I18N_L.get(x)===x.nodeValue?I18N_O.get(x):x.nodeValue;return s};
 if(LI!=null){document.documentElement.lang=LANG;document.title=trS(document.title);
@@ -1581,6 +1581,11 @@ const LANG_N={kk:'ҚАЗ',ru:'РУС',en:'ENG'};
 .langM[hidden]{display:none}
 .langM button{min-height:46px;padding:0 18px;border-radius:14px;text-align:start;font-size:16px;white-space:nowrap}
 .langM button.on{background:#7a5af0!important;color:#fff!important}
+html,body{overflow-x:clip}
+@media(max-width:900px){.side{flex-wrap:wrap;align-content:flex-start;gap:2px 8px;align-self:start;height:auto!important;min-height:0!important}.side .brand{flex:1}.side>[data-role]{margin:0!important;padding:8px 14px!important;min-height:40px;font-size:14px;white-space:nowrap}.side nav{order:3;flex:1 1 100%;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.side nav::-webkit-scrollbar{display:none}}
+label:has(>input[type=radio]),label:has(>input[type=checkbox]){position:relative}
+#enterV input[type=radio]{max-width:100%;inset-inline-start:0}
+#enterV,#kidApp,#landing{overflow-x:clip}
 @keyframes langIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
 `;document.head.appendChild(st)}
 {const pos=()=>{const g=document.querySelector('.a11y');if(!g)return;let r=20;document.querySelectorAll('.fab').forEach(f=>{{const w=f.getBoundingClientRect().width;if(w)r=Math.max(r,w+28)}});g.style.setProperty('inset-inline-end',r+'px','important')};addEventListener('hashchange',()=>setTimeout(pos,60));addEventListener('resize',pos);setTimeout(pos,50);setTimeout(pos,800)}
