@@ -1566,8 +1566,24 @@ if(LI!=null){document.documentElement.lang=LANG;document.title=trS(document.titl
   new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trTree(m.target);else if(m.type==='attributes')trEl(m.target);else m.addedNodes.forEach(trTree)}}).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:I18N_A});
   trTree(document.body)}
 const LANG_N={kk:'ҚАЗ',ru:'РУС',en:'ENG'};
-(()=>{const g=document.querySelector('.a11y');if(!g)return;const b=document.createElement('button');b.id='aLang';b.textContent=LANG_N[LANG];b.title=b.ariaLabel='Тіл · Язык · Language';
-  b.addEventListener('click',()=>{const nx={kk:'ru',ru:'en',en:'kk'}[LANG];localStorage.setItem('birge2-lang',JSON.stringify(nx));location.reload()});g.prepend(b)})();
+(()=>{const g=document.querySelector('.a11y');if(!g)return;const b=document.createElement('button');b.id='aLang';b.innerHTML='🌐 '+LANG_N[LANG];b.title=b.ariaLabel='Тіл · Язык · Language';b.setAttribute('aria-expanded','false');
+  const m=document.createElement('div');m.className='langM';m.hidden=true;m.innerHTML=Object.entries({kk:'🇰🇿 Қазақша',ru:'🇷🇺 Русский',en:'🇬🇧 English'}).map(([k,v])=>`<button data-lang="${k}" class="${k===LANG?'on':''}">${v}</button>`).join('');
+  b.addEventListener('click',e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)});
+  m.addEventListener('click',e=>{const x=e.target.closest('[data-lang]');if(!x)return;e.stopPropagation();if(x.dataset.lang===LANG){m.hidden=true;return}localStorage.setItem('birge2-lang',JSON.stringify(x.dataset.lang));location.reload()});
+  document.addEventListener('click',()=>{m.hidden=true;b.setAttribute('aria-expanded','false')});
+  g.prepend(b);g.appendChild(m)})();
+{const st=document.createElement('style');st.textContent=`
+.a11y button{transition:transform .12s,box-shadow .12s,background .2s;box-shadow:0 3px 0 #d9cff7,0 4px 10px #7a5af022}
+.a11y button:hover{transform:translateY(-2px)}
+.a11y button:active{transform:translateY(2px);box-shadow:0 1px 0 #d9cff7}
+#aLang{padding:0 12px;background:linear-gradient(135deg,#ffd9ec,#e6dcff)!important;color:#2a2350!important;white-space:nowrap}
+.langM{position:absolute;bottom:calc(100% + 10px);inset-inline-start:0;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:20px;background:#fff;box-shadow:0 14px 34px #2a235033;animation:langIn .2s ease-out}
+.langM[hidden]{display:none}
+.langM button{min-height:46px;padding:0 18px;border-radius:14px;text-align:start;font-size:16px;white-space:nowrap}
+.langM button.on{background:#7a5af0!important;color:#fff!important}
+@keyframes langIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+`;document.head.appendChild(st)}
+{const pos=()=>{const g=document.querySelector('.a11y');if(!g)return;let r=20;document.querySelectorAll('.fab').forEach(f=>{{const w=f.getBoundingClientRect().width;if(w)r=Math.max(r,w+28)}});g.style.setProperty('inset-inline-end',r+'px','important')};addEventListener('hashchange',()=>setTimeout(pos,60));addEventListener('resize',pos);setTimeout(pos,50);setTimeout(pos,800)}
 
 
 }
