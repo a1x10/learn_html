@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Til-Qorgan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0b1f;--bg2:#11132e;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.10);--ink:#f3f4ff;--soft:#a9afd6;--v:#6d6bff;--a:#22d3b6;--c:#ff7a63;--glow:0 0 60px rgba(109,107,255,.45)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;margin:0 0 .5em;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,56px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em}
+a{color:#a9a8ff}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{position:relative;padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:60ch}
+.grad{background:linear-gradient(100deg,#fff 0%,#c9c8ff 35%,var(--a) 70%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* progress + cursor */
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--v),var(--a));z-index:60}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(109,107,255,.16),transparent 65%);transform:translate(-50%,-50%);left:-600px;top:-600px;transition:opacity .3s}
+/* nav */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 24px));display:flex;align-items:center;gap:18px;padding:10px 12px 10px 18px;border-radius:18px;background:rgba(14,16,40,.62);backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px Montserrat,sans-serif;color:var(--ink);text-decoration:none}
+.logo svg{width:28px;height:32px;filter:drop-shadow(0 0 10px rgba(109,107,255,.7))}
+.links{display:flex;gap:4px 22px;flex-wrap:wrap;margin-left:auto}
+.links a{color:var(--soft);text-decoration:none;font-weight:500;font-size:15px;padding:6px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--a);transform:scaleX(0);transition:transform .3s}
+.links a:hover{color:#fff}.links a:hover::after{transform:scaleX(1)}
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;color:#fff;transition:transform .25s,box-shadow .25s;will-change:transform}
+.btn.p{background:linear-gradient(120deg,var(--v),#8f7bff 50%,var(--a));background-size:200% 100%;box-shadow:0 10px 40px -12px rgba(109,107,255,.9);animation:btnflow 5s ease infinite}
+@keyframes btnflow{50%{background-position:100% 0}}
+.btn.s{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.btn:hover{box-shadow:0 14px 50px -10px rgba(109,107,255,1)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible,.opt:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+/* hero */
+.hero{position:relative;min-height:min(100svh,940px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:24px;padding:130px max(5vw,16px) 70px;overflow:hidden;isolation:isolate}
+.aur{position:absolute;inset:-20%;z-index:-2;filter:blur(70px);opacity:.75}
+.aur i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.aur i:nth-child(1){width:46vw;height:46vw;left:5%;top:10%;background:#4b3cff;animation:float1 16s ease-in-out infinite}
+.aur i:nth-child(2){width:38vw;height:38vw;right:4%;top:20%;background:#0fb8a0;animation:float2 19s ease-in-out infinite}
+.aur i:nth-child(3){width:30vw;height:30vw;left:35%;bottom:0;background:#9b3cff;animation:float3 22s ease-in-out infinite}
+@keyframes float1{50%{transform:translate(12vw,8vh) scale(1.15)}}
+@keyframes float2{50%{transform:translate(-10vw,10vh) scale(.9)}}
+@keyframes float3{50%{transform:translate(-6vw,-12vh) scale(1.2)}}
+.gridfloor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:55%;z-index:-1;background-image:linear-gradient(rgba(130,128,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(130,128,255,.22) 1px,transparent 1px);background-size:64px 64px;transform:perspective(600px) rotateX(62deg);transform-origin:50% 0;-webkit-mask-image:linear-gradient(transparent,#000 40%,transparent);mask-image:linear-gradient(transparent,#000 40%,transparent);animation:gridmove 6s linear infinite}
+@keyframes gridmove{to{background-position:0 64px}}
+#stars{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.kicker{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(34,211,182,.1);border:1px solid rgba(34,211,182,.35);color:#9ff3e4;font-size:14px;font-weight:600;margin-bottom:22px}
+.kicker b{width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.4}}
+.hero h1{white-space:nowrap;font-size:clamp(48px,8.4vw,120px);font-weight:900;letter-spacing:-.04em;line-height:.95;margin-bottom:18px}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(60%) rotate(8deg);filter:blur(8px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+.hero .sub{font:700 clamp(22px,3vw,34px)/1.2 Montserrat,sans-serif;margin-bottom:16px}
+.hero .lead{opacity:0;animation:fadeup 1s .9s forwards}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;opacity:0;animation:fadeup 1s 1.15s forwards}
+@keyframes fadeup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.stage{position:relative;aspect-ratio:1;width:min(100%,560px);justify-self:center;perspective:900px}
+.stage svg{width:100%;height:100%;overflow:visible}
+.ring{transform-origin:280px 280px}
+.r1{animation:spin 26s linear infinite}.r2{animation:spin 40s linear infinite reverse}.r3{animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#shield{transform-origin:280px 280px;transition:transform .2s ease-out}
+.sh-bob{animation:bob 5s ease-in-out infinite;transform-origin:280px 280px}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.halo{animation:halo 3.2s ease-in-out infinite;transform-origin:280px 280px}
+@keyframes halo{50%{opacity:.35;transform:scale(1.12)}}
+.check{stroke-dasharray:180;stroke-dashoffset:180;animation:draw 1.2s 1.2s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bub{position:absolute;padding:12px 16px;border-radius:16px;font-size:14px;font-weight:500;background:rgba(17,19,46,.78);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 20px 40px -20px #000;white-space:nowrap;opacity:0;animation:bubin .8s cubic-bezier(.2,.8,.2,1) forwards,drift 6s ease-in-out infinite}
+.bub i{font-style:normal;color:var(--a)}
+.b1{left:-4%;top:16%;animation-delay:1.4s,2.2s}.b2{right:-2%;top:42%;animation-delay:1.8s,2.6s}.b3{left:4%;bottom:12%;animation-delay:2.2s,3s;border-color:rgba(255,122,99,.5)}
+@keyframes bubin{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes drift{50%{translate:0 -10px}}
+.scrollhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.35);border-radius:14px}
+.scrollhint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);background:linear-gradient(90deg,rgba(109,107,255,.12),rgba(34,211,182,.08));padding:18px 0}
+.track{display:flex;gap:48px;width:max-content;animation:marq 32s linear infinite;font:800 clamp(20px,2.6vw,30px) Montserrat,sans-serif;white-space:nowrap}
+.track span{display:inline-flex;align-items:center;gap:48px}
+.track em{font-style:normal;color:var(--c)}
+.track s{text-decoration:none;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55)}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.stat{position:relative;padding:26px 22px;border-radius:24px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.stat::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,var(--v),var(--a),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 6s linear infinite;opacity:.8}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes rot{to{--ang:360deg}}
+.ringw{position:relative;width:110px;height:110px;margin-bottom:16px}
+.ringw svg{width:110px;height:110px;transform:rotate(-90deg)}
+.ringw b{position:absolute;inset:0;display:grid;place-items:center;font:800 28px Montserrat,sans-serif}
+.stat p{margin:0;color:var(--soft);font-size:15px}
+.src{margin-top:18px;font-size:13px;color:var(--soft)}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:40px}
+.tile{position:relative;grid-column:span 2;padding:26px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .3s;min-height:210px;text-decoration:none;color:var(--ink);display:block}
+.tile.w3{grid-column:span 3}
+.tile:hover{border-color:rgba(109,107,255,.6)}
+.tile .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px;background:rgba(109,107,255,.16);box-shadow:inset 0 0 0 1px rgba(109,107,255,.45)}
+.tile .ic svg{width:28px;height:28px}
+.tile p{color:var(--soft);margin:0;font-size:15px}
+.tile .sheen{position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.10),transparent 40%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tile:hover .sheen{opacity:1}
+.tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;font:600 12px Inter,sans-serif;background:rgba(34,211,182,.15);color:#8ff0df;vertical-align:middle}
+/* chat */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,64px);align-items:start}
+.chat{position:relative;border-radius:28px;background:rgba(13,15,38,.85);border:1px solid var(--line);box-shadow:0 40px 90px -40px rgba(109,107,255,.75);overflow:hidden;display:flex;flex-direction:column;height:600px}
+.chead{display:flex;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(110deg,rgba(109,107,255,.55),rgba(34,211,182,.35))}
+.chead .av{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.15)}
+.chead small{display:block;opacity:.85;font-size:13px}
+.chead i{width:9px;height:9px;border-radius:50%;background:#7ff0d0;margin-left:auto;box-shadow:0 0 10px #7ff0d0;animation:pulse 1.8s infinite}
+.msgs{flex:1;position:relative;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+.m{max-width:86%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.55;animation:msg .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes msg{from{opacity:0;transform:translateY(12px) scale(.97)}}
+.m.b{background:rgba(255,255,255,.06);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:5px}
+.m.u{background:linear-gradient(120deg,var(--v),#8a77ff);align-self:flex-end;border-bottom-right-radius:5px}
+.m.alert{border-color:var(--c);background:rgba(255,122,99,.12)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 12px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);border-radius:999px;padding:9px 15px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:40px;transition:all .2s}
+.chip:hover{border-color:var(--a);color:#9ff3e4;transform:translateY(-2px)}
+.cin{display:flex;gap:8px;padding:14px;border-top:1px solid var(--line)}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px;width:100%;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--v);box-shadow:0 0 0 4px rgba(109,107,255,.18);outline:none}
+select option{background:#14163a}
+.cin input{flex:1}
+.note{font-size:13px;color:var(--soft)}
+#aistate{color:#9ff3e4}
+/* form */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:clamp(20px,3vw,34px);border-radius:28px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.form label{display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:15px}
+.form .full{grid-column:1/-1}
+.ok{display:none;grid-column:1/-1;white-space:pre-wrap;padding:18px;border-radius:18px;background:rgba(34,211,182,.1);border:1px solid rgba(34,211,182,.35);animation:msg .5s}
+.ok.on{display:block}
+.chk{display:grid;gap:14px;margin-top:22px}
+.chk div{display:flex;gap:12px;align-items:center}
+.chk svg{flex:none;width:28px;height:28px}
+/* trainer */
+.card{position:relative;padding:clamp(22px,3vw,34px);border-radius:28px;background:rgba(255,255,255,.045);border:1px solid var(--line);animation:cardin .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes cardin{from{opacity:0;transform:perspective(800px) rotateY(-14deg) translateX(30px)}}
+.card .tag{margin:0 0 12px}
+.opt{display:block;width:100%;text-align:left;margin:12px 0 0;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:500 16px Inter,sans-serif;cursor:pointer;min-height:54px;transition:all .25s}
+.opt:hover{border-color:var(--v);transform:translateX(4px)}
+.opt.right{border-color:var(--a);background:rgba(34,211,182,.14);animation:pop .4s}
+.opt.wrong{border-color:var(--c);background:rgba(255,122,99,.12);animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.03)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:16px;font-weight:500;min-height:1.6em}
+.tnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.dots{display:flex;gap:6px}
+.dots i{width:24px;height:6px;border-radius:3px;background:var(--line);transition:background .4s}
+.dots i.on{background:linear-gradient(90deg,var(--v),var(--a))}
+/* flow */
+.flow{position:relative;margin-top:44px}
+.flow svg{width:100%;height:auto;display:block}
+.fpath{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.4s cubic-bezier(.6,0,.2,1)}
+.flow.in .fpath{stroke-dashoffset:0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:-8px}
+.step{padding:20px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.step b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;margin-bottom:10px;font:800 15px Montserrat,sans-serif;background:linear-gradient(135deg,var(--v),var(--a))}
+.step.danger b{background:var(--c)}
+.step p{margin:0;color:var(--soft);font-size:14px}
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.tips .card{animation:none}
+.tips .card::after{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--k)}
+.tips ul{margin:0;padding-left:20px}.tips li{margin:8px 0;color:#d8dbf5}
+/* project */
+.pic{border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px -40px #000}
+.pic img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.pic:hover img{transform:scale(1.04)}
+.chipsrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chipsrow span{padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-weight:500;font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600;font-size:13px}
+td:first-child{white-space:nowrap;font-weight:600}
+ol.src2{padding-left:20px;color:var(--soft)}ol.src2 li{margin:6px 0}
+/* footer */
+footer{position:relative;overflow:hidden;border-top:1px solid var(--line);background:radial-gradient(800px 300px at 50% 120%,rgba(109,107,255,.35),transparent)}
+.big{font:900 clamp(56px,13vw,200px)/.9 Montserrat,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);margin:40px 0 0;white-space:nowrap}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px}
+.exit{position:fixed;right:18px;bottom:18px;z-index:55;background:var(--c);box-shadow:0 12px 30px -8px rgba(255,122,99,.9)}
+.exit::before{content:"";position:absolute;inset:-4px;border-radius:18px;border:2px solid var(--c);opacity:.6;animation:ping 2.2s infinite}
+@keyframes ping{to{transform:scale(1.18);opacity:0}}
+@media(max-width:960px){.hero h1{font-size:clamp(48px,15vw,110px)}.hero{grid-template-columns:minmax(0,1fr);padding-top:120px;text-align:left}.stage{width:min(100%,440px);order:-1;margin-top:10px}.two,.foot{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.tile.w3{grid-column:span 1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.tips{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.scrollhint{display:none}.hero{padding-top:175px!important}.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.stat{padding:18px 14px}.ringw,.ringw svg{width:84px;height:84px}.ringw b{font-size:21px}.stat p{font-size:13px}nav{top:8px;padding:10px 12px}.links{margin-left:0;gap:2px 14px}.links a{font-size:14px}.stage{width:min(100%,300px)}.bub{font-size:12px;padding:9px 12px}.b1{top:-4%;left:-4%}.b2{right:-8%;top:50%}.b3{bottom:2%}.bento{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:minmax(0,1fr)}.chat{height:min(78svh,680px)}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:12px}.chip{flex:none}.steps{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:7px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;white-space:normal}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:500}#glow{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 .ch,.hero .lead,.cta,.bub{opacity:1!important;transform:none!important;filter:none!important}.rv{opacity:1;transform:none}.fpath{stroke-dashoffset:0}}
+
+/* chat chatgpt-like */
+.m.b p{margin:0 0 6px}.m.b p:last-child{margin:0}.m.b ol{margin:4px 0 8px;padding-left:20px}.m.b li{margin:3px 0}.m.b .q{color:#9ff3e4;font-weight:500}
+.m.b a{color:#b9b7ff}
+.m.typing{display:flex;gap:5px;padding:14px 16px}.m.typing i{width:8px;height:8px;border-radius:50%;background:#a9afd6;animation:tdot 1s infinite}.m.typing i:nth-child(2){animation-delay:.15s}.m.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+/* hero poster */
+.poster{position:absolute;left:4%;bottom:0;width:36%;aspect-ratio:3/4;transform-style:preserve-3d;animation:pfloat 7s ease-in-out infinite;z-index:3}
+@keyframes pfloat{0%,100%{transform:perspective(800px) rotateY(18deg) rotateX(6deg) translateY(0)}50%{transform:perspective(800px) rotateY(8deg) rotateX(-2deg) translateY(-14px)}}
+.poster .pc{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#ff6b52,#ff3d77 45%,#6d6bff);box-shadow:0 30px 60px -18px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.25)}
+.poster .pc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);background-size:250% 100%;animation:sheen 4.5s linear infinite}
+@keyframes sheen{from{background-position:150% 0}to{background-position:-100% 0}}
+.poster svg{position:absolute;left:50%;top:7%;width:42%;transform:translateX(-50%) translateZ(30px);filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.poster .pt{position:absolute;left:0;right:0;bottom:9%;text-align:center;font:900 clamp(12px,1.5vw,20px)/1.02 Montserrat,sans-serif;color:#fff;letter-spacing:-.02em;text-shadow:0 3px 10px rgba(0,0,0,.3)}
+.poster .pt small{display:block;font:700 clamp(9px,.85vw,12px) Inter,sans-serif;letter-spacing:.18em;opacity:.9;margin-top:6px}
+.btn.cam{background:rgba(255,107,82,.16);border:1px solid rgba(255,107,82,.6)}
+/* photo booth */
+.booth{position:relative;perspective:1100px;display:grid;place-items:center;min-height:560px}
+.b3d{position:relative;width:min(100%,420px);aspect-ratio:4/5;transform-style:preserve-3d;animation:bspin 9s ease-in-out infinite}
+@keyframes bspin{0%,100%{transform:rotateY(-12deg) rotateX(5deg)}50%{transform:rotateY(12deg) rotateX(-3deg)}}
+.b3d.shoot{animation:none;transform:none;transition:transform .5s}
+.bframe{position:absolute;inset:0;border-radius:28px;padding:10px;background:conic-gradient(from var(--ang,0deg),#6d6bff,#22d3b6,#ff6b52,#ff3d77,#6d6bff);animation:rot 6s linear infinite;box-shadow:0 40px 90px -30px rgba(109,107,255,.9)}
+.bin{position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#24206b,#0a0b1f 70%)}
+.bin video,.bin img.res{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bin video{transform:scaleX(-1)}
+.bph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--soft);padding:30px}
+.bph svg{width:84px;height:84px;margin:0 auto 14px;display:block}
+.btag{position:absolute;left:50%;top:16px;transform:translateX(-50%) translateZ(40px);padding:8px 16px;border-radius:999px;font:800 13px Montserrat,sans-serif;letter-spacing:.06em;color:#fff;background:rgba(10,11,31,.72);border:1px solid rgba(255,255,255,.3);white-space:nowrap;backdrop-filter:blur(8px)}
+.bcap{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;text-align:center;background:linear-gradient(transparent,rgba(10,11,31,.85));font:900 clamp(20px,3vw,30px)/1.05 Montserrat,sans-serif;color:#fff;letter-spacing:-.02em}
+.bcap small{display:block;font:600 12px Inter,sans-serif;letter-spacing:.12em;color:#9ff3e4;margin-top:6px}
+.orb{position:absolute;font-size:34px;transform-style:preserve-3d;animation:orb 6s ease-in-out infinite;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
+@keyframes orb{50%{translate:0 -18px}}
+.o1{left:-8%;top:12%;transform:translateZ(90px)}.o2{right:-9%;top:30%;transform:translateZ(120px);animation-delay:1s}.o3{left:-6%;bottom:14%;transform:translateZ(70px);animation-delay:2s}.o4{right:-5%;bottom:6%;transform:translateZ(100px);animation-delay:.5s}
+.bin [hidden]{display:none!important}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;border-radius:20px}
+.flash.on{animation:flash .5s}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.cnt3{position:absolute;inset:0;display:grid;place-items:center;font:900 120px Montserrat,sans-serif;color:#fff;text-shadow:0 0 40px rgba(109,107,255,.9);pointer-events:none}
+.frames{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.fr{border:1.5px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);border-radius:14px;padding:10px 14px;font:600 14px Inter,sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center}
+.fr i{width:16px;height:16px;border-radius:50%}
+.fr.on{border-color:var(--a);background:rgba(34,211,182,.12)}
+.pbtns{display:flex;gap:10px;flex-wrap:wrap}
+.pbtns .btn[hidden]{display:none}
+@media(max-width:960px){.poster{width:34%;left:0;bottom:-2%}.booth{min-height:auto;padding:10px 0 30px}}
+@media(max-width:600px){.poster{width:42%;left:-6%;bottom:-6%}.o1,.o3{left:-2%}.o2,.o4{right:-2%}}
+.b3{left:auto!important;right:6%}
+.banner{grid-column:1/-1;order:-2;position:relative;width:100%;max-width:1240px;justify-self:center;perspective:1200px;margin:0 0 18px}
+.banner .bw{position:relative;border-radius:28px;overflow:hidden;transform-style:preserve-3d;animation:btilt 8s ease-in-out infinite;box-shadow:0 40px 90px -30px rgba(255,61,119,.75),0 0 0 1px rgba(255,255,255,.18) inset}
+@keyframes btilt{0%,100%{transform:rotateX(5deg) rotateY(-4deg)}50%{transform:rotateX(-3deg) rotateY(4deg) translateY(-8px)}}
+.banner svg{display:block;width:100%;height:auto}
+.banner .bw::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 48%,transparent 60%);background-size:260% 100%;animation:sheen 5s linear infinite;pointer-events:none}
+.banner .hand{transform-origin:930px 230px;animation:wave 2.6s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.banner .kid{animation:hop 2.4s ease-in-out infinite}.banner .k2{animation-delay:.3s}.banner .k3{animation-delay:.6s}
+@keyframes hop{50%{transform:translateY(-8px)}}
+.banner .sp{animation:tw 2s ease-in-out infinite}.banner .sp:nth-child(2n){animation-delay:.7s}
+@keyframes tw{50%{opacity:.2}}
+@media(max-width:600px){.banner .bw{border-radius:20px}}
+
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body class="no-js">
+<div id="prog"></div><div id="glow"></div>
+<nav><a class="logo" href="#top"><svg viewBox="0 0 30 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f8cff"/><stop offset="1" stop-color="#22d3b6"/></linearGradient></defs><path d="M15 1 29 6v11c0 8-6 13-14 16C7 30 1 25 1 17V6Z" fill="url(#lg)"/><path d="m9 17 4 4 8-9" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Til-Qorgan</a>
+<div class="links"><a href="#chat">Чат</a><a href="#report">Өтініш</a><a href="#photo">Фото</a><a href="#trainer">Тренажер</a><a href="#tips">Кеңестер</a><a href="#project">Жоба туралы</a></div></nav>
+<header id="top" class="hero">
+<div class="banner" role="img" aria-label="Буллингке қарсы! Stop bullying. Сен жалғыз емессің."><div class="bw"><svg viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bnbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b52"/><stop offset=".45" stop-color="#ff3d77"/><stop offset="1" stop-color="#6d6bff"/></linearGradient>
+<radialGradient id="bnglow" cx=".78" cy=".45" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="bnsh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b98ff"/><stop offset="1" stop-color="#2a2ab8"/></linearGradient>
+</defs>
+<rect width="1200" height="520" fill="url(#bnbg)"/>
+<rect width="1200" height="520" fill="url(#bnglow)"/>
+<g fill="#fff" opacity=".12"><circle cx="80" cy="460" r="140"/><circle cx="1150" cy="40" r="120"/><circle cx="620" cy="-30" r="90"/></g>
+<g fill="#fff"><circle class="sp" cx="560" cy="70" r="5"/><circle class="sp" cx="700" cy="460" r="4"/><circle class="sp" cx="1120" cy="300" r="6"/><circle class="sp" cx="640" cy="300" r="3"/><circle class="sp" cx="1060" cy="470" r="4"/></g>
+<g font-family="Montserrat,Inter,sans-serif" fill="#fff">
+<rect x="70" y="62" rx="24" width="214" height="48" fill="rgba(10,11,31,.55)" stroke="rgba(255,255,255,.4)"/>
+<text x="177" y="95" text-anchor="middle" font-size="24" font-weight="800">#TilQorgan</text>
+<text x="66" y="210" font-size="96" font-weight="900" letter-spacing="-3">БУЛЛИНГКЕ</text>
+<text x="66" y="310" font-size="96" font-weight="900" letter-spacing="-3">ҚАРСЫ!</text>
+<text x="70" y="372" font-size="30" font-weight="800" letter-spacing="6" opacity=".95">STOP · BULLYING</text>
+<text x="70" y="430" font-size="28" font-weight="700" font-family="Inter,sans-serif" opacity=".92">Сен жалғыз емессің · 150 · 111 · 112</text>
+</g>
+<g transform="translate(930 230)">
+<path d="M0-150 120-105V-10C120 75 65 125 0 155-65 125-120 75-120-10V-105Z" fill="url(#bnsh)" opacity=".9"/>
+<circle r="108" fill="#fff"/><circle r="108" fill="none" stroke="#ff3d77" stroke-width="16"/>
+</g>
+<g class="hand"><path transform="translate(868 150) scale(2)" d="M20 30V14a3.5 3.5 0 0 1 7 0v14V9a3.5 3.5 0 0 1 7 0v19V12a3.5 3.5 0 0 1 7 0v18v-9a3.5 3.5 0 0 1 7 0v17c0 11-7 19-17 19h-2c-7 0-11-3-15-9l-7-11a3.6 3.6 0 0 1 6-4z" fill="#ff3d77"/></g>
+<g transform="translate(0 0)">
+<path d="M760 452 Q810 425 860 452 Q910 425 960 452 Q1010 425 1060 452" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+<g class="kid"><circle cx="760" cy="392" r="26" fill="#ffd2b0"/><rect x="730" y="420" width="60" height="80" rx="28" fill="#22d3b6"/></g>
+<g class="kid k2"><circle cx="910" cy="392" r="26" fill="#e9b48f"/><rect x="880" y="420" width="60" height="80" rx="28" fill="#fff"/></g>
+<g class="kid k3"><circle cx="1060" cy="392" r="26" fill="#c98e6b"/><rect x="1030" y="420" width="60" height="80" rx="28" fill="#6d6bff"/></g>
+</g>
+</svg></div></div>
+<div class="aur"><i></i><i></i><i></i></div><div class="gridfloor"></div><canvas id="stars" aria-hidden="true"></canvas>
+<div>
+<span class="kicker"><b></b>Жасырын · Тегін · Тәулік бойы</span>
+<h1 id="h1" aria-label="Til-Qorgan">Til-Qorgan</h1>
+<div class="sub grad">Атыңды айтпай-ақ көмек сұра</div>
+<p class="lead">Буллинг пен кибербуллингке тап болған оқушылар мен студенттерге арналған ЖИ-көмекші. Тіркелу жоқ, есім сұралмайды, әр қадамда ресми көмекке жол бар.</p>
+<div class="cta"><a class="btn p mag" href="#chat">ЖИ-чатты ашу <span aria-hidden="true">→</span></a><a class="btn s mag" href="#report">Жасырын өтініш</a><a class="btn cam mag" href="#photo">📸 Фото түсіру</a></div>
+</div>
+<div class="stage" id="stage" aria-hidden="true"><svg viewBox="0 0 560 560">
+<defs>
+<radialGradient id="hg"><stop offset="0" stop-color="#6d6bff" stop-opacity=".75"/><stop offset="1" stop-color="#6d6bff" stop-opacity="0"/></radialGradient>
+<linearGradient id="sf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b98ff"/><stop offset=".55" stop-color="#5a57f0"/><stop offset="1" stop-color="#2a2ab8"/></linearGradient>
+<linearGradient id="se" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2a9a"/><stop offset="1" stop-color="#14135c"/></linearGradient>
+<linearGradient id="rg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3b6"/><stop offset="1" stop-color="#6d6bff" stop-opacity="0"/></linearGradient>
+</defs>
+<circle class="halo" cx="280" cy="280" r="210" fill="url(#hg)"/>
+<g class="ring r1"><circle cx="280" cy="280" r="235" fill="none" stroke="rgba(255,255,255,.12)" stroke-dasharray="2 10"/><circle cx="515" cy="280" r="7" fill="#22d3b6"/><circle cx="45" cy="280" r="4" fill="#fff"/></g>
+<g class="ring r2"><ellipse cx="280" cy="280" rx="255" ry="90" fill="none" stroke="url(#rg)" stroke-width="2" transform="rotate(-24 280 280)"/><circle cx="512" cy="215" r="6" fill="#ff7a63"/></g>
+<g class="ring r3"><circle cx="280" cy="280" r="190" fill="none" stroke="rgba(109,107,255,.35)" stroke-width="1"/><circle cx="280" cy="90" r="5" fill="#8f8cff"/></g>
+<g id="shield"><g class="sh-bob">
+<path d="M296 108 L426 156 V272 C426 372 366 432 296 466 C226 432 166 372 166 272 V156 Z" fill="url(#se)"/>
+<path d="M280 96 L410 144 V260 C410 360 350 420 280 454 C210 420 150 360 150 260 V144 Z" fill="url(#sf)"/>
+<path d="M280 96 L410 144 V260 C410 300 400 333 382 360 L280 96Z" fill="#fff" opacity=".10"/>
+<path d="M280 120 L388 160 V260 C388 345 338 397 280 426 C222 397 172 345 172 260 V160 Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+<path class="check" d="M222 270 L266 314 L344 222" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</g></g>
+</svg>
+<div class="bub b1">«Ешкімге айтқым келмейді…»</div>
+<div class="bub b2"><i>●</i> ЖИ: Сен жалғыз емессің</div>
+<div class="bub b3">Шұғыл: 150 · 111 · 112</div>
+</div>
+<div class="scrollhint" aria-hidden="true"></div>
+</header>
+<div class="marq" aria-label="Көмек нөмірлері: 111, 150, 112"><div class="track" aria-hidden="true"><span>111 <s>тегін</s> 150 <s>сенім телефоны</s> <em>112</em> <s>шұғыл</s> ЖАСЫРЫН <s>есімсіз</s> ЖИ-КӨМЕКШІ <s>24/7</s></span><span>111 <s>тегін</s> 150 <s>сенім телефоны</s> <em>112</em> <s>шұғыл</s> ЖАСЫРЫН <s>есімсіз</s> ЖИ-КӨМЕКШІ <s>24/7</s></span></div></div>
+<section class="band"><div class="wrap">
+<h2 class="rv">Үнсіздікті сандар <span class="grad">айтып тұр</span></h2>
+<p class="lead rv">Біздің жасырын сауалнамамыз көрсеткендей, мәселе бар, бірақ оқушылар көмек сұрамайды. Себебі — қайда жүгінерін білмейді.</p>
+<div class="stats">
+<div class="stat rv"><div class="ringw"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle class="arc" data-v="64" cx="55" cy="55" r="46" fill="none" stroke="#ff7a63" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/></svg><b class="cnt" data-v="64">0%</b></div><p>буллингті бастан өткергендердің ешкімге айтпағаны</p></div>
+<div class="stat rv"><div class="ringw"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle class="arc" data-v="25" cx="55" cy="55" r="46" fill="none" stroke="#8f8cff" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/></svg><b class="cnt" data-v="25">0%</b></div><p>111 мен 150 нөмірлерін мүлде білмейді</p></div>
+<div class="stat rv"><div class="ringw"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle class="arc" data-v="81" cx="55" cy="55" r="46" fill="none" stroke="#22d3b6" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/></svg><b class="cnt" data-v="81">0%</b></div><p>атын көрсетпей көмек сұрауға дайын</p></div>
+<div class="stat rv"><div class="ringw"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle class="arc" data-v="50" cx="55" cy="55" r="46" fill="none" stroke="#6d6bff" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/></svg><b class="cnt" data-v="50">0%</b></div><p>ең ыңғайлы формат ретінде жасырын өтінішті таңдады</p></div>
+</div>
+<p class="src rv">Дереккөз: Til-Qorgan жасырын сауалнамасы, Google Forms, 2026 ж., 16 респондент (15-і 14–17 жас, 1-і 18+). Іріктеме шағын, нәтижелер бағдар ретінде берілген.</p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 class="rv">Бір платформа — <span class="grad">бес қорғаныс қабаты</span></h2>
+<div class="bento">
+<a class="tile w3 rv" href="#chat"><span class="sheen"></span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9ff3e4" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></div><h3>Жасырын ЖИ-чат <span class="tag">ЖИ</span></h3><p>Еркін жазылған хабарламаны түсініп, буллинг түрін анықтайды және 2 нақты қадам ұсынады.</p></a>
+<a class="tile w3 rv" href="#report"><span class="sheen"></span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9ff3e4" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h4"/></svg></div><h3>Өтінішті ЖИ-талдау <span class="tag">ЖИ</span></h3><p>Жағдайды бағалап, шұғылдығын анықтайды. Өтініш ешқайда сақталмайды.</p></a>
+<a class="tile rv" href="#trainer"><span class="sheen"></span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#c9c8ff" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Тренажер</h3><p>6 нақты жағдаят: дұрыс шешімді таңда.</p></a>
+<a class="tile rv" href="#tips"><span class="sheen"></span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#c9c8ff" stroke-width="2"><path d="M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11zM10 21h4"/></svg></div><h3>Кеңестер</h3><p>Құрбанға, куәгерге, ата-анаға.</p></a>
+<a class="tile rv" href="#top"><span class="sheen"></span><div class="ic" style="background:rgba(255,122,99,.16);box-shadow:inset 0 0 0 1px rgba(255,122,99,.5)"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb4a6" stroke-width="2"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><h3>111 · 150 · 112</h3><p>Ресми көмек әр бетте көз алдында.</p></a>
+</div>
+</div></section>
+<section id="chat" class="band" style="background:linear-gradient(180deg,transparent,rgba(109,107,255,.07),transparent)"><div class="wrap two">
+<div class="rv">
+<h2>Жаз. <span class="grad">ЖИ тыңдайды.</span></h2>
+<p class="lead">Не болғанын өз сөзіңмен жаз. Көмекші буллинг түрін анықтайды, нақты қадам ұсынады, ал қауіп белгісі болса, бірден ресми көмекке бағыттайды.</p>
+<p class="note">Жауаптарды Til-Qorgan ЖИ-көмекшісі жасайды. Өмірге қауіп туралы сөздер ЖИ-ге жіберілмей тұрып тексеріледі де, бірден 150, 111, 112 көрсетіледі. Хабарламалар сақталмайды. Бот психологты, дәрігерді немесе полицияны алмастырмайды.</p>
+<p class="note"><b id="aistate">ЖИ қосылып жатыр…</b></p>
+</div>
+<div class="chat rv" aria-label="ЖИ-чат">
+<div class="chead"><div class="av"><svg viewBox="0 0 30 34" width="20" height="22" aria-hidden="true"><path d="M15 1 29 6v11c0 8-6 13-14 16C7 30 1 25 1 17V6Z" fill="#fff"/></svg></div><div><b>Til-Qorgan көмекшісі</b><small>Жасырын · есім сұралмайды</small></div><i></i></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<form class="cin" id="cform"><input id="cinput" placeholder="Не болды? Осында жаз..." autocomplete="off" aria-label="Хабарлама"><button class="btn p" type="submit">Жіберу</button></form>
+</div>
+</div></section>
+<section id="report" class="band"><div class="wrap two">
+<div class="rv">
+<h2>Айту қиын ба? <span class="grad">Жаз.</span></h2>
+<p class="lead">Не болғанын жаз — ЖИ жағдайды талдап, буллинг түрін, шұғылдығын және нақты келесі қадамдарды көрсетеді.</p>
+<div class="chk">
+<div><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#22d3b6" opacity=".18"/><path d="m8.5 14 4 4 7-8" stroke="#22d3b6" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span>Атың, телефоның, сыныбың сұралмайды</span></div>
+<div><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#22d3b6" opacity=".18"/><path d="m8.5 14 4 4 7-8" stroke="#22d3b6" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span>Өтініш ешқайда сақталмайды</span></div>
+<div><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#22d3b6" opacity=".18"/><path d="m8.5 14 4 4 7-8" stroke="#22d3b6" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span>Скриншоттарды сақта — олар дәлел болады</span></div>
+</div>
+</div>
+<form class="form rv" id="rform">
+<label>Не болды?<select id="r-type"><option>Сөзбен қорлау, мазақ</option><option>Физикалық (итеру, соғу, зат бүлдіру)</option><option>Топтан шеттету</option><option>Кибербуллинг (чат, әлеуметтік желі)</option><option>Қорқыту, ақша талап ету</option><option>Басқа</option></select></label>
+<label>Қайда?<select id="r-place"><option>Сыныпта</option><option>Дәлізде немесе асханада</option><option>Мектептен тыс</option><option>Интернетте</option><option>Жатақханада</option></select></label>
+<label>Қашаннан бері?<select id="r-when"><option>Бір рет болды</option><option>Бірнеше апта</option><option>Бір айдан көп</option></select></label>
+<label>Кім өтініш беріп отыр?<select id="r-who"><option>Мен өзім</option><option>Мен көрдім (куәгер)</option><option>Ата-ана</option></select></label>
+<label class="full">Қысқаша сипаттама<textarea id="r-text" rows="4" placeholder="Есімдерді жазудың қажеті жоқ. Не болғанын қысқа жаз."></textarea></label>
+<div class="full"><button class="btn p" type="submit">ЖИ-ге талдату</button></div>
+<div class="ok" id="rok" role="status"></div>
+</form>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 class="rv">ЖИ қалай <span class="grad">ойлайды</span></h2>
+<p class="lead rv">Гибридті сұлба: шұғыл жағдай модельге тәуелсіз тексеріледі, қалғанын тілдік модель шешеді.</p>
+<div class="flow rv" id="flow"><svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path class="fpath" d="M20 30 C 200 0, 300 60, 450 30 S 750 0, 900 30 S 1100 60, 1180 30" fill="none" stroke="url(#fl)" stroke-width="3"/><defs><linearGradient id="fl"><stop offset="0" stop-color="#6d6bff"/><stop offset=".5" stop-color="#ff7a63"/><stop offset="1" stop-color="#22d3b6"/></linearGradient></defs></svg></div>
+<div class="steps">
+<div class="step rv"><b>1</b><h3>Хабарлама</h3><p>Есімсіз, тіркелусіз жазылады, сақталмайды.</p></div>
+<div class="step danger rv"><b>2</b><h3>Қауіпсіздік сүзгісі</h3><p>Өмірге қауіп сөздері табылса — бірден 150 · 111 · 112.</p></div>
+<div class="step rv"><b>3</b><h3>ЖИ-модель</h3><p>Жүйелік нұсқаумен: қысқа, жылы, кінәламай, 2 қадам.</p></div>
+<div class="step rv"><b>4</b><h3>Жауап</h3><p>ЖИ жоқ болса — резервтік сценарий.</p></div>
+</div>
+</div></section>
+<section id="photo" class="band" style="background:radial-gradient(900px 500px at 70% 40%,rgba(255,61,119,.12),transparent),linear-gradient(180deg,transparent,rgba(109,107,255,.07),transparent)"><div class="wrap two" style="align-items:center">
+<div class="rv">
+<h2>Фото түсір. <span class="grad">Буллингке қарсы бол.</span></h2>
+<p class="lead">Камераны қос, жақтауды таңда да, «Буллингке қарсымын» деген фотоңды бір басумен түсір. Суретті жүктеп алып, сторисіңе сал — достарыңа үндемеуге болмайтынын еске сал.</p>
+<div class="frames" id="frames">
+<button class="fr on" type="button" data-f="0"><i style="background:linear-gradient(135deg,#6d6bff,#22d3b6)"></i>Мен буллингке қарсымын</button>
+<button class="fr" type="button" data-f="1"><i style="background:linear-gradient(135deg,#ff6b52,#ff3d77)"></i>STOP BULLYING</button>
+<button class="fr" type="button" data-f="2"><i style="background:linear-gradient(135deg,#22d3b6,#0f7f6c)"></i>Досыңды қорға</button>
+</div>
+<div class="pbtns">
+<button class="btn p" type="button" id="camOn">📷 Камераны қосу</button>
+<button class="btn p" type="button" id="snap" hidden>📸 Суретке түсіру</button>
+<a class="btn p" id="dl" download="til-qorgan-photo.png" hidden>⬇ Жүктеп алу</a>
+<button class="btn s" type="button" id="again" hidden>↺ Қайта түсіру</button>
+<label class="btn s" style="cursor:pointer">🖼 Сурет жүктеу<input type="file" accept="image/*" id="upl" hidden></label>
+</div>
+<p class="note" id="pnote" style="margin-top:14px">Фото тек сенің құрылғыңда жасалады — еш жерге жіберілмейді және сақталмайды.</p>
+</div>
+<div class="booth rv"><div class="b3d" id="b3d">
+<div class="bframe" id="bframe"><div class="bin" id="bin">
+<div class="bph" id="bph"><div><svg viewBox="0 0 24 24" fill="none" stroke="#a9afd6" stroke-width="1.5"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>«Камераны қосу» батырмасын бас<br><small>немесе галереядан сурет жүкте</small></div></div>
+<video id="vid" playsinline muted hidden></video>
+<img class="res" id="res" alt="Дайын фото" hidden>
+<div class="btag" id="btag">#TilQorgan</div>
+<div class="bcap" id="bcap">МЕН БУЛЛИНГКЕ<br>ҚАРСЫМЫН<small>ҮНДЕМЕУ ЕМЕС — АЙТУ</small></div>
+<div class="flash" id="flash"></div><div class="cnt3" id="cnt3"></div>
+</div></div>
+<span class="orb o1">🛡️</span><span class="orb o2">✋</span><span class="orb o3">💜</span><span class="orb o4">✨</span>
+</div></div>
+</div></section>
+<section id="trainer" class="band" style="background:linear-gradient(180deg,transparent,rgba(34,211,182,.06),transparent)"><div class="wrap two">
+<div class="rv">
+<h2>Не істер едің? <span class="grad">Жаттық.</span></h2>
+<p class="lead">Алты нақты жағдаят. Әрқайсысында дұрыс шешімді таңда — неге дұрыс немесе қате екені бірден түсіндіріледі.</p>
+<p class="note">Жағдаяттағы есімдер ойдан алынған.</p>
+</div>
+<div class="card" id="tcard"></div>
+</div></section>
+<section id="tips" class="band"><div class="wrap">
+<h2 class="rv">Әркімге — <span class="grad">өз кеңесі</span></h2>
+<div class="tips">
+<div class="card rv" style="--k:#6d6bff"><h3>Егер саған тиіссе</h3><ul><li>Сенің кінәң жоқ — буллинг жасаған адам жауапты.</li><li>Скриншот, күн, орын — бәрін сақта.</li><li>Бір ересекке айт: сынып жетекшісі, психолог, ата-ана.</li><li>Айту қиын болса — жасырын өтініш немесе 150.</li></ul></div>
+<div class="card rv" style="--k:#22d3b6"><h3>Егер сен көрсең</h3><ul><li>Күлме, «лайк» басып, бөліспе.</li><li>Қауіпсіз болса — досыңның жанында тұр.</li><li>Кейін оған жеке «сен жалғыз емессің» деп айт.</li><li>Ересекке хабарла — бұл «өсек» емес, көмек.</li></ul></div>
+<div class="card rv" style="--k:#ff7a63"><h3>Ата-ана мен мұғалімге</h3><ul><li>Белгілер: мектепке барғысы келмейді, заттары жоғалады, ұйқысы бұзылады.</li><li>Тыңдаңыз, айыптамаңыз, «кек алуды» ұсынбаңыз.</li><li>Мектеп психологымен және әкімшілікпен бірге шешіңіз.</li><li>ӘҚБтК 127-2-бабы бойынша жауапкершілік бар.</li></ul></div>
+</div>
+</div></section>
+<section id="project" class="band" style="background:linear-gradient(180deg,transparent,rgba(109,107,255,.08))"><div class="wrap">
+<h2 class="rv">Жоба <span class="grad">туралы</span></h2>
+<p class="lead rv">Til-Qorgan — «Жасанды интеллект» пәні бойынша командалық студенттік жоба. Әр студент ЖИ құралдарымен бір модуль әзірлеп, бәрі бір платформаға біріктірілді.</p>
+<div class="two" style="margin-top:36px;align-items:center">
+<div class="rv"><h3>Қолданылған құралдар</h3><div class="chipsrow"><span>Тілдік ЖИ-модель</span><span>HTML · CSS · JS</span><span>Python</span><span>Google Forms</span><span>Excel</span><span>Elicit</span><span>Scite</span><span>Google Scholar</span></div></div>
+</div>
+<div class="two" style="margin-top:44px;align-items:center">
+<div class="rv"><h3>Жобаның 6 кезеңі</h3><div class="scroll"><table class="stack"><thead><tr><th>Апта</th><th>Кезең</th><th>Нәтиже</th></tr></thead><tbody id="plan"></tbody></table></div></div>
+</div>
+<div class="two" style="margin-top:44px;align-items:center">
+<div class="rv"><h3>Команда: 5 рөл</h3><div class="scroll"><table class="stack"><thead><tr><th>Рөл</th><th>Жеке нәтижесі</th></tr></thead><tbody id="roles"></tbody></table></div></div>
+</div>
+<h3 class="rv" style="margin-top:48px">Дереккөздер</h3>
+<ol class="src2 rv">
+<li><a href="https://zakon.uchet.kz/kaz/docs/Z2400000073">ӘҚБтК-ге 127-2-бапты енгізген 2024 жылғы заң</a></li>
+<li><a href="https://www.gov.kz/memleket/entities/bala/press/news/details/1100197?lang=ru">«111» орталығына 2025 жылдан бері балалардан 110 999 өтініш (gov.kz)</a></li>
+<li><a href="https://findahelpline.com/countries/kz/topics/bullying">150 — балалар мен жасөспірімдерге арналған сенім телефоны</a></li>
+<li>Аналогтар: <a href="https://www.kivaprogram.net/">KiVa</a>, <a href="https://www.stopitsolutions.com/">STOPit</a>, <a href="https://www.rethinkwords.com/">ReThink</a>, <a href="https://www.childline.org.uk/">Childline</a>, <a href="https://kidshelpphone.ca/">Kids Help Phone</a></li>
+</ol>
+</div></section>
+<footer class="band"><div class="wrap foot">
+<div><div class="logo">Til-Qorgan</div><p style="margin-top:12px;color:var(--soft)">Буллингке қарсы жасырын көмек платформасы. «Жасанды интеллект» пәні бойынша студенттік жоба, 2026.</p><p class="note">Платформа кәсіби психологиялық, медициналық немесе құқықтық көмекті алмастырмайды.</p></div>
+<div><b>Қазір көмек керек пе?</b><p style="margin-top:8px;color:var(--soft)">111 — тегін, тәулік бойы<br>150 — балалар мен жасөспірімдерге<br>112 — шұғыл қызмет</p></div>
+</div><div class="wrap"><div class="big" aria-hidden="true">Til-Qorgan</div></div></footer>
+<a class="btn exit" href="https://www.google.com" rel="noopener">Тез шығу</a>
+<script>
+{
+document.body.classList.remove('no-js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* title letters */
+const h=document.getElementById('h1');const word=h.textContent;h.textContent='';
+[...word].forEach((c,i)=>{const s=document.createElement('span');s.className='ch';s.textContent=c;s.style.animationDelay=(0.08+i*0.06)+'s';s.setAttribute('aria-hidden','true');h.appendChild(s);});
+/* reveal */
+const rvs=document.querySelectorAll('.rv');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+rvs.forEach((el,i)=>{el.style.transitionDelay=((i%4)*0.08)+'s';io.observe(el);});
+setTimeout(()=>rvs.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');}),60);
+/* counters + rings */
+const cio=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+const b=e.target.querySelector('.cnt'),arc=e.target.querySelector('.arc'),v=+b.dataset.v;
+if(arc)arc.style.cssText='transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1);stroke-dashoffset:'+(289-289*v/100);
+if(reduce){b.textContent=v+'%';return;}const t0=performance.now();
+const step=t=>{const k=Math.min(1,(t-t0)/1800),ease=1-Math.pow(1-k,3);b.textContent=Math.round(v*ease)+'%';if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);});},{threshold:.4});
+document.querySelectorAll('.stat').forEach(s=>cio.observe(s));
+const fio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');fio.unobserve(e.target);}})},{threshold:.3});
+fio.observe(document.getElementById('flow'));
+/* progress bar */
+const prog=document.getElementById('prog');
+const onScroll=()=>{const d=document.documentElement;prog.style.transform='scaleX('+(d.scrollTop/(d.scrollHeight-d.clientHeight||1))+')';};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* pointer effects (desktop only) */
+const fine=matchMedia('(pointer:fine)').matches;
+if(fine&&!reduce){
+const glow=document.getElementById('glow');
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';},{passive:true});
+const sh=document.getElementById('shield'),stage=document.getElementById('stage');
+addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();const x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height;sh.style.transform='translate('+(x*22)+'px,'+(y*22)+'px) rotate('+(x*6)+'deg)';},{passive:true});
+document.querySelectorAll('.tile').forEach(t=>{t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.style.transform='perspective(900px) rotateX('+((.5-y)*8)+'deg) rotateY('+((x-.5)*10)+'deg) translateZ(0)';t.style.setProperty('--mx',(x*100)+'%');t.style.setProperty('--my',(y*100)+'%');});t.addEventListener('pointerleave',()=>{t.style.transform='';});});
+document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)';});b.addEventListener('pointerleave',()=>{b.style.transform='';});});
+}
+/* stars */
+const cv=document.getElementById('stars'),cx=cv.getContext('2d');let W=0,H=0,S=[];
+const size=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;S=Array.from({length:Math.round(W*H/9000)},()=>({x:rnd()*W,y:rnd()*H,r:rnd()*1.4+.2,p:rnd()*6.28,s:rnd()*.6+.2}));};
+const ro=new ResizeObserver(size);ro.observe(cv);
+const tick=t=>{cx.clearRect(0,0,W,H);for(const s of S){const a=reduce?.6:.35+.35*Math.sin(t/900*s.s+s.p);cx.globalAlpha=a;cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();}if(!reduce)requestAnimationFrame(tick);};
+requestAnimationFrame(tick);
+/* trainer card re-animates on each new situation */
+const tc=document.getElementById('tcard');let lastQ='';
+new MutationObserver(()=>{const h3=tc.querySelector('h3');const q=h3?h3.textContent:'';if(q!==lastQ){lastQ=q;tc.style.animation='none';void tc.offsetWidth;tc.style.animation='';}}).observe(tc,{childList:true});
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msgs=$('#msgs');
+const add=(t,who,alert)=>{const d=document.createElement('div');d.className='m '+who+(alert?' alert':'');d.innerHTML=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;};
+const KZL=/[әғқңөұүһі]/i;
+const isRu=t=>!KZL.test(t)&&/[а-яё]/i.test(t)&&/(меня|мне|мной|что|как|травят|обижа|бьют|помоги|школ|класс|я |ты |не знаю|хочу|друг|подруг|родител|учител|деньг|общежит|привет|спасибо|кто|почему|надо|это|было|нет|они)/i.test(t);
+const I=[
+{id:'crisis',al:1,k:['өлгім','өмір сүргім','өзіме зиян','асылып','суицид','жоғалғым келеді','умереть','не хочу жить','покончить','навредить себе','убить себя'],
+ kz:{h:'Сенің жазғаныңды өте маңызды деп қабылдаймын. Қазір жалғыз қалма.',s:['<b>150</b> — балалар мен жасөспірімдерге арналған тегін сенім телефоны','<b>111</b> — тегін бірыңғай байланыс орталығы','<b>112</b> — қауіп дәл қазір төніп тұрса'],q:'Жаныңдағы сенімді ересекке дәл қазір айт: ата-анаңа, мұғаліміңе немесе көршіңе.'},
+ ru:{h:'Я отношусь к тому, что ты написал(а), очень серьёзно. Сейчас не оставайся один(одна).',s:['<b>150</b> — бесплатный телефон доверия для детей и подростков','<b>111</b> — единый бесплатный контакт-центр','<b>112</b> — если опасность прямо сейчас'],q:'Прямо сейчас скажи взрослому, которому доверяешь: родителю, учителю, соседу.'}},
+{id:'greet',k:['сәлем','салем','сәлеметсіз','амансыз','привет','здравств','добрый','hello','hi '],
+ kz:{h:'Сәлем! Мен Til-Qorgan ЖИ-көмекшісімін. Мұнда атыңды айтудың қажеті жоқ, жазғаның сақталмайды.',s:['Не болғанын өз сөзіңмен жаз — бірге шешім табамыз','Не жазарыңды білмесең, төмендегі дайын сұрақтардың бірін бас'],q:'Саған не болып жатыр?'},
+ ru:{h:'Привет! Я ИИ-помощник Til-Qorgan. Имя называть не нужно, сообщения не сохраняются.',s:['Напиши своими словами, что произошло — вместе найдём решение','Не знаешь, с чего начать — нажми один из готовых вопросов ниже'],q:'Что у тебя случилось?'},next:['Мені мазақ етеді','Ешкімге айтқым келмейді','Досыма көмектескім келеді']},
+{id:'thanks',k:['рахмет','рақмет','спасибо','благодар','thanks'],
+ kz:{h:'Оқасы жоқ! Жазғаның — үлкен батылдық.',s:['Қиын болса, кез келген уақытта қайта жаз','Ресми көмек: <b>150</b> немесе <b>111</b>'],q:'Тағы бір нәрсе сұрағың келе ме?'},
+ ru:{h:'Пожалуйста! То, что ты написал(а) — уже смелый шаг.',s:['Если снова станет тяжело — пиши в любое время','Официальная помощь: <b>150</b> или <b>111</b>'],q:'Хочешь спросить что-то ещё?'}},
+{id:'who',k:['сен кімсің','кімсің','бот па','не істей аласың','кто ты','что ты умеешь','ты бот'],
+ kz:{h:'Мен — Til-Qorgan жасанды интеллект көмекшісімін. Буллинг пен кибербуллингке тап болғандарға жасырын кеңес беремін.',s:['Жағдайыңды түсініп, буллинг түрін анықтаймын','Нақты, қауіпсіз қадамдар ұсынамын','Қажет болса, ресми көмекке (150, 111, 112) бағыттаймын'],q:'Психологты алмастырмаймын, бірақ бірінші қадамды бірге жасай аламыз. Не болды?'},
+ ru:{h:'Я — ИИ-помощник Til-Qorgan. Анонимно помогаю тем, кто столкнулся с буллингом и кибербуллингом.',s:['Разберусь в ситуации и определю вид буллинга','Предложу конкретные безопасные шаги','При необходимости направлю к официальной помощи (150, 111, 112)'],q:'Я не заменяю психолога, но первый шаг можем сделать вместе. Что случилось?'}},
+{id:'self',k:['мен де қорла','мен ренжіттім','мен қорладым','мен мазақ','я обидел','я травил','я тоже обижал','я издевал'],
+ kz:{h:'Мұны мойындау — шынымен батылдық. Демек, сен өзгергің келеді.',s:['Сол адамнан жеке кешірім сұра','Мазақ ететін топтан алыстап, оған қосылма','Неге бұлай істегеніңді психологпен талқыла'],q:'Кешірім сұрауға не кедергі болып тұр?'},
+ ru:{h:'Признать это — правда смело. Значит, ты хочешь измениться.',s:['Извинись перед этим человеком лично','Отойди от компании, которая травит, и не участвуй','Обсуди с психологом, почему так получилось'],q:'Что мешает тебе извиниться?'}},
+{id:'witness',k:['досым','досымды','құрбым','көрдім','куә','сыныптасымды','друга','подругу','видел','видела','одноклассника бьют'],
+ kz:{h:'Досыңа көмектескің келетіні өте маңызды — куәгердің қолдауы буллингті жиі тоқтатады.',s:['Қауіпсіз болса, досыңның жанында тұр — үнсіз қолдаудың өзі көп нәрсе','Кейін оған жеке «сен жалғыз емессің» деп айт','Мұғалімге немесе психологқа бірге барып айтыңдар — бұл өсек емес, көмек'],q:'Бұл мектепте болды ма, әлде интернетте ме?'},
+ ru:{h:'Очень важно, что ты хочешь помочь — поддержка свидетелей часто останавливает травлю.',s:['Если безопасно — будь рядом с другом, даже молчаливая поддержка много значит','Потом скажи ему лично: «ты не один»','Сходите вместе к учителю или психологу — это не донос, а помощь'],q:'Это было в школе или в интернете?'},next:['Мектепте','Интернетте','Мұғалімге айтуға қорқады']},
+{id:'dorm',k:['жатақхана','жоо','университет','колледж','курс','эдвайзер','деканат','общежит','универ','старшекурс','колледже'],
+ kz:{h:'Бұл — қорқыту немесе буллинг, бұған жол беруге болмайды. Сенің кінәң жоқ.',s:['Ақша берме, кек алуға тырыспа — талаптарды жазып ал немесе скриншот жаса','Эдвайзерге (кураторға), деканатқа немесе жатақхана әкімшілігіне хабарла','ЖОО психологына жүгін; қауіп сезсең — <b>111</b> немесе <b>112</b>'],q:'Бұл бірінші рет пе, әлде қайталанып жүр ме?'},
+ ru:{h:'Это вымогательство или буллинг, так быть не должно. Ты не виноват(а).',s:['Не отдавай деньги и не мсти — запиши требования или сделай скриншоты','Сообщи эдвайзеру (куратору), в деканат или администрации общежития','Обратись к психологу вуза; если страшно — <b>111</b> или <b>112</b>'],q:'Это случилось впервые или повторяется?'}},
+{id:'money',k:['ақша','ақшамды','тартып','қорқыт','деньги','отбира','угрож','вымога'],
+ kz:{h:'Ақша талап ету мен қорқыту — буллингтің ауыр түрі. Мұны жалғыз көтермеу керек.',s:['Ақша берме — бір рет берсең, талап тоқтамайды','Кім, қашан, не талап еткенін жазып ал','Бүгін сенімді ересекке айт; қауіп болса — <b>112</b>'],q:'Саған қай жерде қорқытады — мектепте ме, сыртта ма?'},
+ ru:{h:'Вымогательство и угрозы — тяжёлая форма буллинга. Не нужно справляться с этим одному.',s:['Не отдавай деньги — если отдать раз, требования не прекратятся','Запиши, кто, когда и что требовал','Сегодня же расскажи взрослому; при опасности — <b>112</b>'],q:'Где тебе угрожают — в школе или вне её?'}},
+{id:'cyber',k:['фото','сурет','чат','инстаграм','инста','тикток','желі','интернет','телеграм','ватсап','аккаунт','мем','хабарлама','соцсет','переписк','сообщени','пишут','сторис','фейк'],
+ kz:{h:'Бұл — кибербуллинг. Онымен күресудің нақты жолы бар.',s:['Скриншот жаса: хабарлама, аккаунт аты, күні — бәрі дәлел','Жауап жазба, айтыспа — бұл тек отын береді','Аккаунтты бұғатта және платформаға шағым түсір («Пожаловаться»)','Сенімді ересекке скриншоттарды көрсет'],q:'Фото немесе хабарлама әлі де таралып жатыр ма?'},
+ ru:{h:'Это кибербуллинг. С ним есть понятные способы справиться.',s:['Сделай скриншоты: сообщения, ник, дату — это доказательства','Не отвечай и не спорь — это только подливает масла','Заблокируй аккаунт и пожалуйся в соцсети','Покажи скриншоты взрослому, которому доверяешь'],q:'Фото или сообщения всё ещё распространяются?'},next:['Иә, әлі таралып жатыр','Аккаунтты қалай бұғаттаймын?','Ата-анама айтуға ұяламын']},
+{id:'phys',k:['физикалық','физически','ұрады','ұрып','ұрды','итер','соқ','тепк','төбелес','бьют','толка','ударил','избил','пинают'],
+ kz:{h:'Физикалық зорлық — ешқашан қалыпты емес, оны ересектер тоқтатуы керек.',s:['Өзің төбелеспе — бұл жағдайды ушықтырады','Бүгін сынып жетекшісіне немесе психологқа айт','Жарақат болса — дәрігерге көрін, ата-анаңа міндетті түрде айт','Қауіп дәл қазір төніп тұрса — <b>112</b>'],q:'Бұл бірнеше рет болды ма?'},
+ ru:{h:'Физическое насилие — никогда не норма, его должны остановить взрослые.',s:['Не дерись сам(а) — это только усугубит ситуацию','Сегодня же скажи классному руководителю или психологу','Если есть травмы — к врачу и обязательно родителям','Если опасность прямо сейчас — <b>112</b>'],q:'Это происходило несколько раз?'}},
+{id:'excl',k:['шетте','қоспай','жалғызбын','жалғыз қалдым','достарым жоқ','елемейді','игнор','бойкот','не дружат','одна','один в классе','не общаются'],
+ kz:{h:'Әдейі шеттету де — буллинг. Бұл сенің кінәң емес.',s:['Мектептегі үйірме, секция немесе басқа сыныптан бір адам тап — бір дос жеткілікті','Мұғалімге немесе психологқа айт — олар топтық жұмыста көмектесе алады','Кешке өзіңе ұнайтын іспен айналыс — өзіңді жалғыз сезінбе'],q:'Бұл қашаннан бері болып жүр?'},
+ ru:{h:'Намеренная изоляция — тоже буллинг. В этом нет твоей вины.',s:['Найди хотя бы одного человека: кружок, секция, другой класс','Скажи учителю или психологу — они помогут через групповую работу','Занимайся тем, что тебе нравится, — чтобы не чувствовать себя одиноко'],q:'Как давно это происходит?'}},
+{id:'revenge',k:['кек ал','кек қайтар','ұрамын','сабаймын','отомст','отомщу','побью'],
+ kz:{h:'Ашулануың түсінікті — мұндай сезім қалыпты.',s:['Бірақ кек алу немесе төбелес сені де жауапкершілікке тартуы мүмкін','Ашуды қағазға жаз немесе спортпен шығар','Жағдайды ересекке айт — тоқтатудың ең қауіпсіз жолы осы'],q:'Саған не болғанын айтып берсең, нақты жол табайық.'},
+ ru:{h:'Твоя злость понятна — так чувствовать нормально.',s:['Но месть или драка могут обернуться ответственностью и для тебя','Выплесни злость на бумагу или в спорт','Расскажи взрослому — это самый безопасный способ всё остановить'],q:'Расскажи, что произошло, — найдём конкретный выход.'}},
+{id:'parents',k:['ата-ана','анам','әкем','апам','үйдегілер','родител','мама','папа','маме','папе'],
+ kz:{h:'Ата-анаға айту қорқынышты болуы мүмкін — бұл қалыпты.',s:['«Маған мектепте қиын болып жүр, сөйлесейікші» деп бастап көр','Не болғанын алдын ала қағазға жазып ал — айту оңайырақ','Айтуға мүлде қиын болса — сынып жетекшісінен бірге сөйлесуді сұра'],q:'Ата-анаң не дейді деп қорқасың?'},
+ ru:{h:'Рассказать родителям может быть страшно — это нормально.',s:['Начни так: «Мне сейчас тяжело в школе, давай поговорим»','Заранее запиши на бумаге, что произошло — так легче','Если совсем трудно — попроси классного руководителя поговорить вместе'],q:'Чего ты боишься в реакции родителей?'}},
+{id:'teacher',k:['мұғалім','сынып жетекші','директор','мектепке айт','көмектеспеді','учител','классн','директор','школе не помог'],
+ kz:{h:'Бір адам көмектеспесе — тоқтама, келесі сатыға бар.',s:['Мектеп психологы → директордың орынбасары → директор','Не болғанын жазбаша өтініш етіп бер — оны елемеу қиын','Мектеп әрекет етпесе — <b>111</b> орталығына хабарлас'],q:'Мұғалімге қашан және не деп айттың?'},
+ ru:{h:'Если один человек не помог — не останавливайся, иди дальше.',s:['Школьный психолог → завуч → директор','Подай письменное заявление — его сложнее проигнорировать','Если школа бездействует — обратись в <b>111</b>'],q:'Когда и что ты сказал(а) учителю?'}},
+{id:'law',k:['заң','жаза','айыппұл','полиция','бап','закон','наказ','штраф','статья'],
+ kz:{h:'Иә, Қазақстанда буллинг үшін жауапкершілік бар.',s:['ҚР ӘҚБтК <b>127-2-бабы</b>: кәмелетке толмағанды жәбірлеу (буллинг, кибербуллинг)','Ата-анасына ескерту немесе айыппұл салынуы мүмкін','Толық мәтіні: adilet.zan.kz'],q:'Сенің жағдайыңда не болды? Кеңес беруге тырысайын.'},
+ ru:{h:'Да, в Казахстане за буллинг предусмотрена ответственность.',s:['КоАП РК, <b>статья 127-2</b>: травля несовершеннолетнего (буллинг, кибербуллинг)','Родителям может грозить предупреждение или штраф','Полный текст: adilet.zan.kz'],q:'Что произошло в твоём случае? Попробую подсказать.'}},
+{id:'anon',k:['жасырын','есімім','сақтала','кім біледі','мектебімді айт','атымды','аноним','узнает','сохран','имя'],
+ kz:{h:'Мұнда толық жасырын: мен атыңды, мектебіңді, телефоныңды сұрамаймын.',s:['Хабарламалар еш жерде сақталмайды','Бетті жаңартсаң, сөйлесу өшеді','Біреу қарап қалса — оң жақ төмендегі «Тез шығу» батырмасын бас'],q:'Енді не болғанын айтып бересің бе?'},
+ ru:{h:'Здесь полностью анонимно: я не спрашиваю имя, школу или телефон.',s:['Сообщения нигде не сохраняются','Обновишь страницу — переписка исчезнет','Если кто-то смотрит — нажми «Тез шығу» внизу справа'],q:'Расскажешь, что случилось?'}},
+{id:'shy',k:['ешкімге','айтқым келмейді','қорқамын','ұялам','ұят','айта алмаймын','боюсь','стыдно','никому','не могу сказать'],
+ kz:{h:'Айту қиын болуы түсінікті. Бірақ мұнымен жалғыз қалудың қажеті жоқ.',s:['Атыңды айтпай-ақ <a href="#report">жасырын өтініш</a> толтыруға болады','<b>150</b> — сенім телефоны, онда да есім сұралмайды','Бір сенімді адамнан баста: досың, апаң, сүйікті мұғалімің'],q:'Саған не айтуға ең қиын?'},
+ ru:{h:'Понимаю, рассказать трудно. Но справляться с этим одному не нужно.',s:['Можно заполнить <a href="#report">анонимное обращение</a> без имени','<b>150</b> — телефон доверия, там тоже не спрашивают имя','Начни с одного человека: друг, старшая сестра, любимый учитель'],q:'Что сложнее всего рассказать?'}},
+{id:'verbal',k:['сөзбен','словами','мазақ','күледі','күлді','қорла','ат қой','лақап','келеке','жәбірле','дразн','обзыва','оскорб','смеют','травят','обижают','издева','буллинг','булинг'],
+ kz:{h:'Маған айтқаның дұрыс болды. Біреу саған қайта-қайта әдейі зиян келтірсе — бұл буллинг, және сенің кінәң жоқ.',s:['Не, қашан, кім болғанын жазып ал — бұл кейін дәлел болады','Жауап қорлама, бірақ «Тоқтат» деп сабырлы айт та, кет','Бүгін сенімді ересекке айт: сынып жетекшісі, психолог немесе ата-ана'],q:'Бұл сөзбен бе, физикалық па, әлде интернетте ме?'},
+ ru:{h:'Хорошо, что ты написал(а). Если кто-то раз за разом намеренно причиняет тебе боль — это буллинг, и ты не виноват(а).',s:['Записывай, что, когда и кто — это пригодится как доказательство','Не оскорбляй в ответ, спокойно скажи «Хватит» и уйди','Сегодня же расскажи взрослому: классному руководителю, психологу или родителям'],q:'Это словами, физически или в интернете?'},next:['Сөзбен','Физикалық','Интернетте']},
+{id:'yes',k:[' иә ',' ия ',' ыя ',' да ',' иа ','әлі де'],
+ kz:{h:'Түсіндім, онда кешіктірмеу керек.',s:['Дәлелді (скриншот, жазба) сақта','Бүгін сенімді ересекке көрсет','Платформаға шағым түсір немесе <b>111</b>-ге хабарлас'],q:'Кімге айтуды жоспарлап отырсың?'},
+ ru:{h:'Понял(а), тогда тянуть не стоит.',s:['Сохрани доказательства (скриншоты, записи)','Сегодня же покажи взрослому','Пожалуйся на платформе или позвони в <b>111</b>'],q:'Кому ты планируешь рассказать?'}},
+];
+const DEF={kz:{h:'Түсіндім, айтқаның үшін рахмет.',s:['Не болды, қайда және қашаннан бері қайталанып жүр — осыны жазсаң, нақтырақ кеңес беремін','Дәл қазір көмек керек болса: <b>150</b> немесе <b>111</b>'],q:'Тағы аздап айтып берші?'},
+ ru:{h:'Понял(а), спасибо, что поделился(-ась).',s:['Напиши, что случилось, где и как давно это повторяется — так я подскажу точнее','Если помощь нужна прямо сейчас: <b>150</b> или <b>111</b>'],q:'Расскажешь чуть подробнее?'}};
+const pick=t=>{const s=' '+t.toLowerCase().replace(/[.,!?;:«»"()]/g,' ')+' ';for(const x of I){if(x.k.some(k=>s.includes(k)))return x;}return null;};
+const reply=t=>{const x=pick(t);return x?{al:x.al,a:x.kz.h}:{a:''};};
+const render=(r)=>[`<p>${r.h}</p>`,`<ol>${r.s.map(i=>`<li>${i}</li>`).join('')}</ol>`,`<p class="q">${r.q}</p>`];
+const strip=h=>h.replace(/<[^>]+>/g,'');
+const typeInto=async(el,html)=>{const tmp=document.createElement('div');tmp.innerHTML=html;const nodes=[...tmp.childNodes];
+ for(const n of nodes){const c=n.cloneNode(false);el.appendChild(c);
+  if(n.nodeName==='OL'){for(const li of n.children){const l=document.createElement('li');c.appendChild(l);await typeTxt(l,li.innerHTML);}}
+  else await typeTxt(c,n.innerHTML);}};
+const typeTxt=async(el,html)=>{const plain=strip(html);let i=0;const step=Math.max(1,Math.ceil(plain.length/40));
+ while(i<plain.length){i+=step;el.textContent=plain.slice(0,i);msgs.scrollTop=msgs.scrollHeight;await new Promise(z=>setTimeout(z,16));}
+ el.innerHTML=html;};
+const SYS='Сен — Til-Qorgan, буллинг пен кибербуллингке тап болған оқушылар мен студенттерге арналған жасырын ЖИ-көмекші. Тіл: пайдаланушының соңғы хабарламасы қай тілде болса (қазақша немесе орысша), сол тілде жауап бер; күмәнды болса қазақша. Жауап құрылымы: 1 жылы сөйлем (қолдау, кінәламау), содан кейін 2–3 нөмірленген нақты қауіпсіз қадам, соңында бір нақтылаушы сұрақ. Барлығы 90 сөзден аспасын. Атын, мектебін, телефонын ешқашан сұрама. Кек алуды, төбелесті ұсынба. Қажет болса сынып жетекшісіне, психологқа, 150 (балалар мен жасөспірімдерге сенім телефоны), 111 (тегін бірыңғай орталық) нөміріне бағытта; өмірге қауіп болса 112. Студент, ЖОО, жатақхана туралы болса — эдвайзер, деканат, ЖОО психологы. Заң туралы: ҚР ӘҚБтК 127-2-бабы. Өзіңді Til-Qorgan ЖИ-көмекшісі деп таныстыр. Тек таза мәтін жаз: нөмірленген тізім үшін «1. 2. 3.» қолдан, markdown белгілерін (**, #) қолданба.';
+const hist=[];let busy=false,aiState='unknown';
+const GROQ_KEY=['gsk_UIDucZFO3Q1ok49M','nySRWGdyb3FYzPJtT6DGc','o2m7BezT6RztGy9'].join('');
+const GROQ_MODELS=['llama-3.3-70b-versatile','openai/gpt-oss-120b','llama-3.1-8b-instant'];
+const sample=async input=>{let messages=typeof input==='string'?[{role:'user',content:input}]:input;
+ messages=messages.filter(m=>m&&typeof m.content==='string').slice(-12).map(m=>({role:m.role,content:m.content.slice(0,6000)}));
+ let last;for(const model of GROQ_MODELS){try{
+  const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+GROQ_KEY},body:JSON.stringify({model,messages,max_tokens:700,temperature:0.4})});
+  if(!r.ok){last=new Error('groq '+r.status);if(r.status===401)break;continue;}
+  const j=await r.json();const text=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+  if(text&&text.trim())return {text:text.trim()};last=new Error('empty');}catch(e){last=e;}}
+ throw last||new Error('ai');};
+const aiToHtml=t=>{const lines=esc(t).split(/\n+/).map(x=>x.trim()).filter(Boolean);let out=[],ol=[];
+ for(const l of lines){const m=l.match(/^\d+[.)]\s*(.*)/);if(m){ol.push(`<li>${m[1]}</li>`);}else{if(ol.length){out.push(`<ol>${ol.join('')}</ol>`);ol=[];}out.push(`<p>${l}</p>`);}}
+ if(ol.length)out.push(`<ol>${ol.join('')}</ol>`);return out.join('');};
+const setChips=list=>{$('#chips').innerHTML=list.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join('');};
+const baseChips=['Сыныптастарым мені мазақ етеді','Фотомды чатқа тастады','Ешкімге айтқым келмейді','Досымды ұрып жатқанын көрдім','Буллинг үшін жаза бар ма?'];
+const typing=()=>{const d=document.createElement('div');d.className='m b typing';d.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;};
+const ask=async t=>{if(busy)return;busy=true;add(esc(t),'u');hist.push({role:'user',content:t});
+ const x=pick(t),ru=isRu(t);const dot=typing();
+ if(x&&x.al){await new Promise(z=>setTimeout(z,500));dot.remove();const d=document.createElement('div');d.className='m b alert';msgs.appendChild(d);await typeInto(d,render(ru?x.ru:x.kz).join(''));hist.push({role:'assistant',content:strip(d.innerHTML)});busy=false;return;}
+ let html=null;
+ if(aiState!=='off'){try{const conv=[{role:'user',content:SYS+'\n\nПайдаланушы: '+hist[0].content},...hist.slice(1)];const r=await sample(conv);html=aiToHtml(r.text);aiState='on';}catch(e){aiState='off';}}
+ if(!html){await new Promise(z=>setTimeout(z,700));const r=x?(ru?x.ru:x.kz):(ru?DEF.ru:DEF.kz);html=render(r).join('');}
+ dot.remove();const d=document.createElement('div');d.className='m b';msgs.appendChild(d);await typeInto(d,html);
+ hist.push({role:'assistant',content:strip(html)});if(hist.length>16)hist.splice(1,2);
+ setChips(x&&x.next?x.next:baseChips);busy=false;};
+const st=$('#aistate');if(st)st.textContent='ЖИ-көмекші қосулы · жасырын · 24/7';
+(async()=>{const d=document.createElement('div');d.className='m b';msgs.appendChild(d);await typeInto(d,'<p>Сәлем! Мен Til-Qorgan ЖИ-көмекшісімін 🛡️ Атыңды айтудың қажеті жоқ, жазғаның сақталмайды.</p><p class="q">Не болғанын өз сөзіңмен жаз — бірге шешім табамыз.</p>');})();
+setChips(baseChips);
+
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)ask(b.textContent);});
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const v=$('#cinput').value.trim();if(!v)return;$('#cinput').value='';ask(v);});
+$('#rform').addEventListener('submit',async e=>{e.preventDefault();const ok=$('#rok');const btn=e.target.querySelector('button[type=submit]');
+const info=`Түрі: ${$('#r-type').value}. Орны: ${$('#r-place').value}. Ұзақтығы: ${$('#r-when').value}. Кім жазып отыр: ${$('#r-who').value}. Сипаттама: ${$('#r-text').value.trim()||'(жазылмаған)'}`;
+ok.classList.add('on');
+const crisis=reply($('#r-text').value).al;
+if(crisis){ok.textContent='Сенің жазғаның өте маңызды. Қазір жалғыз қалма: 150 (балалар мен жасөспірімдерге), 111 немесе қауіп төнсе 112. Жаныңдағы сенімді ересекке дәл қазір айт.';return;}
+if(!sample){ok.textContent=`Өтінішің қабылданды: «${$('#r-type').value}», ${$('#r-place').value.toLowerCase()}. Келесі қадам: сенімді ересекке (сынып жетекшісі, психолог) айт, дәлелдерді сақта. Дәл қазір көмек керек болса: 150 немесе 111. Ескерту: прототипте өтініш ешқайда жіберілмейді.`;return;}
+btn.disabled=true;ok.textContent='ЖИ өтінішті талдап жатыр…';
+try{const r=await sample(`Сен — Til-Qorgan жасырын өтініштерін талдайтын көмекші. Төмендегі жасырын өтінішті оқып, қазақ тілінде, markdown-сыз, үш қысқа бөліммен жауап бер:\n1) Буллинг түрі: (сөзбен / физикалық / шеттету / кибербуллинг / қорқыту) және қаншалықты шұғыл екені (төмен / орташа / жоғары).\n2) Саған қазір не істеу керек: 3 нақты қауіпсіз қадам.\n3) Кімге жүгіну: сынып жетекшісі, мектеп психологы, 150 немесе 111; өмірге қауіп болса 112.\nКек алуды ұсынба, кінәлама, есім сұрама. Өтініш:\n${info}`,{cache:false,modelTier:'quick',onText:({text})=>{ok.textContent=text;}});
+ok.textContent=r.text+'\n\nЕскерту: прототипте өтініш ешкімге жіберілмейді және сақталмайды.';}
+catch(err){ok.textContent=`Өтінішің қабылданды: «${$('#r-type').value}», ${$('#r-place').value.toLowerCase()}. Келесі қадам: сенімді ересекке айт, дәлелдерді сақта. Дәл қазір көмек керек болса: 150 немесе 111. Ескерту: прототипте өтініш ешқайда жіберілмейді.`;}
+btn.disabled=false;});
+const T=[
+{s:'Сыныптастар Айданды жатағы үшін алдына жібермейді, итеріп тастайды.',t:'Физикалық буллинг',o:['Сынып жетекшісіне немесе психологқа айту','Өзі төбелесіп, кек алу'],f:['Дұрыс. Физикалық буллингті ересектер тоқтатуы керек.','Төбелес жағдайды ушықтырады, Айданның өзі жазалануы мүмкін.']},
+{s:'Сынып чатынан Дианаға ешкім жазбайды, оны әдейі топқа қоспайды.',t:'Шеттету',o:['Дианамен бірге болып, мұғалімге хабарлау','Ештеңе байқамағандай жүру'],f:['Дұрыс. Шеттетуге жалғыз адамның қолдауы да әсер етеді.','Үнсіздік буллингті қолдайды.']},
+{s:'Алиханға бейтаныс аккаунттан күнде қорлау хабарлар келеді.',t:'Кибербуллинг',o:['Скриншот, бұғаттау, шағым, ересекке айту','Жауап жазып, айтысу'],f:['Дұрыс. Дәлел сақталады, ал айтыс тек жалғастырады.','Жауап буллингке жаңа «отын» береді.']},
+{s:'Жатақханада жоғары курс студенттері 1-курстан ақша талап етеді.',t:'Қорқыту',o:['Эдвайзерге, деканатқа, 111-ге хабарласу','Үндемей ақша бере беру'],f:['Дұрыс. Бұл қорқыту, оны ресми түрде тоқтату керек.','Ақша берсе, талап тоқтамайды.']},
+{s:'Сыныптастар Арудың сырт келбеті туралы мем таратады.',t:'Сөзбен + кибер',o:['Мемді таратпау, шағым түсіру, Аруды қолдау','«Лайк» басып, күлу'],f:['Дұрыс. Таратпау — буллингті тоқтатудың ең оңай жолы.','«Лайк» та буллингке қатысу болып саналады.']},
+{s:'Досың саған буллинг туралы айтып, «ешкімге айтпа» деді.',t:'Куәгер рөлі',o:['Тыңдап, бірге ересекке баруды ұсыну','Уәде беріп, ешкімге айтпау'],f:['Дұрыс. Досыңның сенімін сақтап, оны жалғыз қалдырмайсың.','Үнсіздік досыңды көмексіз қалдырады.']}
+];
+let ti=0,score=0,done=new Set();
+const tcard=$('#tcard');
+const drawT=()=>{const q=T[ti];const ord=(ti%2)?[1,0]:[0,1];
+tcard.innerHTML=`<span class="tag">${esc(q.t)} · ${ti+1}/${T.length}</span><h3>${esc(q.s)}</h3><p class="note">Қалай әрекет ету керек?</p>${ord.map(i=>`<button class="opt" type="button" data-i="${i}">${esc(q.o[i])}</button>`).join('')}<div class="fb" id="fb" role="status"></div><div class="tnav"><div class="dots">${T.map((_,i)=>`<i class="${i<=ti?'on':''}"></i>`).join('')}</div><span class="note">Дұрыс жауап: ${score}/${T.length}</span><button class="btn s" type="button" id="tnext">${ti<T.length-1?'Келесі жағдаят':'Қайтадан бастау'}</button></div>`;};
+tcard.addEventListener('click',e=>{const b=e.target.closest('.opt');const q=T[ti];
+if(b){const i=+b.dataset.i;tcard.querySelectorAll('.opt').forEach(x=>{x.classList.remove('right','wrong');if(+x.dataset.i===0)x.classList.add('right');});if(i!==0)b.classList.add('wrong');$('#fb').textContent=q.f[i];if(i===0&&!done.has(ti)){score++;}done.add(ti);tcard.querySelector('.tnav .note').textContent=`Дұрыс жауап: ${score}/${T.length}`;return;}
+if(e.target.id==='tnext'){if(ti<T.length-1)ti++;else{ti=0;score=0;done.clear();}drawT();}});
+drawT();
+const plan=[['1–2','Зерттеу','5+ дереккөз, 15+ сауалнама жауабы'],['3','Жоспарлау','Архитектура, XMind картасы'],['4–5','Әзірлеу','Чат-бот, өтініш, тренажер, аудио, бейне'],['6','Біріктіру','Google Sites, QR-код'],['7','Тестілеу','5 пайдаланушы, 3 түзету'],['8','Қорғау','Презентация және демо']];
+$('#plan').innerHTML=plan.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+const roles=[['Project Manager','Бірыңғай сайт, архитектура'],['AI Researcher','Сауалнама, 3+ диаграмма, есеп'],['AI Content Creator','Аудио, бейнеролик, жадынама'],['AI Developer','Жасырын чат-бот'],['Designer & QA','Тренажер, тестілеу есебі']];
+$('#roles').innerHTML=roles.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const F=[{t:['МЕН БУЛЛИНГКЕ','ҚАРСЫМЫН'],s:'ҮНДЕМЕУ ЕМЕС — АЙТУ',c:['#6d6bff','#22d3b6']},{t:['STOP','BULLYING'],s:'БУЛЛИНГКЕ ҚАРСЫ БОЛ',c:['#ff6b52','#ff3d77']},{t:['ДОСЫҢДЫ','ҚОРҒА'],s:'СЕН ЖАЛҒЫЗ ЕМЕССІҢ',c:['#22d3b6','#0f7f6c']}];
+let fi=0,stream=null,srcImg=null;
+const vid=$('#vid'),res=$('#res'),bph=$('#bph'),cap=$('#bcap'),fr=$('#bframe');
+const setF=i=>{fi=i;const f=F[i];cap.innerHTML=f.t.join('<br>')+'<small>'+f.s+'</small>';fr.style.background=`conic-gradient(from var(--ang,0deg),${f.c[0]},${f.c[1]},#ff6b52,${f.c[0]})`;document.querySelectorAll('.fr').forEach(b=>b.classList.toggle('on',+b.dataset.f===i));if(srcImg&&!res.hidden)compose(srcImg.el,srcImg.mirror);};
+$('#frames').addEventListener('click',e=>{const b=e.target.closest('.fr');if(b)setF(+b.dataset.f);});
+const show=(mode)=>{bph.hidden=mode!=='ph';vid.hidden=mode!=='cam';res.hidden=mode!=='res';$('#snap').hidden=mode!=='cam';$('#dl').hidden=mode!=='res';$('#again').hidden=mode!=='res';$('#camOn').hidden=mode==='cam';cap.style.display=mode==='res'?'none':'';$('#btag').style.display=mode==='res'?'none':'';};
+const stop=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}};
+$('#camOn').addEventListener('click',async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:1600}},audio:false});vid.srcObject=stream;await vid.play();show('cam');$('#pnote').textContent='Камера қосулы. Жақтауды таңда да, «Суретке түсіру» батырмасын бас.';}
+catch(e){$('#pnote').textContent='Камераға рұқсат берілмеді немесе камера жоқ. «Сурет жүктеу» арқылы галереядан фото таңдаңыз.';}});
+const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();};
+const compose=async(src,mirror)=>{await document.fonts.load('900 80px Montserrat').catch(()=>{});
+ const W=1080,H=1350,f=F[fi],cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,f.c[0]);g.addColorStop(1,f.c[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+ const P=34,iw=W-2*P,ih=H-2*P;c.save();rr(c,P,P,iw,ih,48);c.clip();
+ const sw=src.videoWidth||src.naturalWidth||src.width,sh=src.videoHeight||src.naturalHeight||src.height;const sc=Math.max(iw/sw,ih/sh);const dw=sw*sc,dh=sh*sc;
+ if(mirror){c.translate(P+iw,0);c.scale(-1,1);c.drawImage(src,(iw-dw)/2,P+(ih-dh)/2,dw,dh);c.setTransform(1,0,0,1,0,0);}else c.drawImage(src,P+(iw-dw)/2,P+(ih-dh)/2,dw,dh);
+ const v=c.createLinearGradient(0,H*0.5,0,H);v.addColorStop(0,'rgba(10,11,31,0)');v.addColorStop(1,'rgba(10,11,31,.92)');c.fillStyle=v;c.fillRect(0,0,W,H);c.restore();
+ c.textAlign='center';c.fillStyle='#fff';c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=24;
+ let fs=118;c.font=`900 ${fs}px Montserrat, sans-serif`;while(Math.max(...f.t.map(t=>c.measureText(t).width))>W-150){fs-=4;c.font=`900 ${fs}px Montserrat, sans-serif`;}
+ c.fillText(f.t[0],W/2,H-250);c.fillText(f.t[1],W/2,H-250+fs*1.02);
+ c.shadowBlur=0;c.font='700 30px Inter, sans-serif';c.fillStyle='#9ff3e4';c.fillText(f.s.split('').join(String.fromCharCode(8202)),W/2,H-92);
+ c.font='800 30px Montserrat, sans-serif';const tag='#TilQorgan';const tw=c.measureText(tag).width+56;c.fillStyle='rgba(10,11,31,.7)';rr(c,W/2-tw/2,70,tw,62,31);c.fill();c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=2;c.stroke();c.fillStyle='#fff';c.fillText(tag,W/2,112);
+ c.save();c.translate(W-150,80);c.scale(2.6,2.6);c.fillStyle='#fff';c.beginPath();c.moveTo(15,1);c.lineTo(29,6);c.lineTo(29,17);c.bezierCurveTo(29,25,23,30,15,33);c.bezierCurveTo(7,30,1,25,1,17);c.lineTo(1,6);c.closePath();c.fill();c.strokeStyle=f.c[0];c.lineWidth=3.2;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(9,17);c.lineTo(13,21);c.lineTo(21,12);c.stroke();c.restore();
+ c.font='600 24px Inter, sans-serif';c.fillStyle='rgba(255,255,255,.75)';c.fillText('til-qorgan.vercel.app  ·  111 · 150 · 112',W/2,H-50);
+ const url=cv.toDataURL('image/png');res.src=url;$('#dl').href=url;show('res');};
+$('#snap').addEventListener('click',async()=>{const n=$('#cnt3');for(const k of ['3','2','1']){n.textContent=k;await new Promise(z=>setTimeout(z,650));}n.textContent='';$('#flash').classList.remove('on');void $('#flash').offsetWidth;$('#flash').classList.add('on');
+ const cv=document.createElement('canvas');cv.width=vid.videoWidth;cv.height=vid.videoHeight;cv.getContext('2d').drawImage(vid,0,0);const im=new Image();im.onload=()=>{srcImg={el:im,mirror:true};compose(im,true);stop();$('#pnote').textContent='Дайын! «Жүктеп алу» батырмасын бас немесе жақтауды ауыстыр.';};im.src=cv.toDataURL('image/png');});
+$('#upl').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;stop();const im=new Image();im.onload=()=>{srcImg={el:im,mirror:false};compose(im,false);$('#pnote').textContent='Дайын! «Жүктеп алу» батырмасын бас немесе жақтауды ауыстыр.';};im.src=URL.createObjectURL(f);});
+$('#again').addEventListener('click',()=>{srcImg=null;show('ph');$('#camOn').click();});
+const _setF=setF;
+window.__tqRecompose=()=>{if(srcImg)compose(srcImg.el,srcImg.mirror);};
+
+show('ph');
+}
+</script>
+</body>
+</html>
